@@ -97,6 +97,39 @@ window.APP_DATA = {
         { "emoji": "👓", "item": "kính",          "answer": "đeo" }
       ]
     },
+    "reading": {
+      "title": "Bài 5 · Bài đọc (B1)",
+      "instruction": "Đọc đoạn văn, rồi trả lời câu hỏi. Các động từ trang phục được tô màu. Kết quả hiện ngay sau mỗi câu.",
+      "passage": {
+        "heading": "Một ngày mùa đông ở Hà Nội",
+        "paragraphs": [
+          "Hà Nội vào tháng Mười Hai thường rất lạnh, có hôm nhiệt độ chỉ khoảng mười độ. Sáng nay, Lan dậy muộn nên phải chuẩn bị thật nhanh để đi làm. Trước khi ra khỏi nhà, cô [[mặc]] một chiếc áo len dày, [[mặc]] thêm áo khoác bên ngoài và [[quàng]] chiếc khăn đỏ mà mẹ đan cho.",
+          "Vì đi làm bằng xe máy, Lan còn [[đội]] mũ bảo hiểm, [[đeo]] khẩu trang và [[đi]] găng tay cho đỡ lạnh. Cô định [[đi]] đôi giày cao gót mới, nhưng trời mưa phùn, đường trơn, nên cô đổi sang đôi giày thể thao cho an toàn.",
+          "Đến công ty, Lan [[cởi]] áo khoác và treo lên móc. Hôm nay có cuộc họp với khách hàng nước ngoài, nên anh Minh, đồng nghiệp của cô, [[mặc]] com-lê và [[thắt]] cà vạt rất chỉnh tề. Lan cười: “Hôm nay anh trông như chú rể ấy!”",
+          "Buổi chiều, trời bỗng có nắng. Văn phòng đông người nên khá nóng. Lan [[cởi]] khăn ra, còn anh Minh cũng nới lỏng cà vạt. Cuối ngày, trước khi về, Lan lại [[mặc]] áo khoác, [[quàng]] khăn và [[đeo]] găng tay vào. Cô nghĩ: “Thời tiết Hà Nội mùa này thay đổi nhanh thật!”"
+        ],
+        "glossary": [
+          { "word": "áo len",        "en": "sweater" },
+          { "word": "đan",           "en": "to knit" },
+          { "word": "mũ bảo hiểm",   "en": "helmet" },
+          { "word": "khẩu trang",    "en": "face mask" },
+          { "word": "mưa phùn",      "en": "drizzle" },
+          { "word": "trơn",          "en": "slippery" },
+          { "word": "com-lê",        "en": "suit" },
+          { "word": "chỉnh tề",      "en": "neatly dressed" },
+          { "word": "nới lỏng",      "en": "to loosen" }
+        ]
+      },
+      "items": [
+        { "text": "Vì sao sáng nay Lan phải chuẩn bị thật nhanh?", "options": ["Vì cô dậy muộn.", "Vì trời mưa phùn.", "Vì cô có cuộc họp sớm."], "answer": "Vì cô dậy muộn." },
+        { "text": "Ai đã đan chiếc khăn đỏ cho Lan?", "options": ["Anh Minh", "Mẹ của Lan", "Lan tự đan"], "answer": "Mẹ của Lan" },
+        { "text": "Vì sao Lan không đi đôi giày cao gót mới?", "options": ["Vì giày bị hỏng.", "Vì đường trơn do mưa phùn.", "Vì công ty không cho phép."], "answer": "Vì đường trơn do mưa phùn." },
+        { "text": "Khi đi xe máy, Lan ___ khẩu trang.", "options": ["mặc", "quàng", "đeo"], "answer": "đeo" },
+        { "text": "Vì sao anh Minh mặc com-lê và thắt cà vạt?", "options": ["Vì hôm nay là đám cưới của anh.", "Vì có cuộc họp với khách hàng nước ngoài.", "Vì trời lạnh."], "answer": "Vì có cuộc họp với khách hàng nước ngoài." },
+        { "text": "Buổi chiều văn phòng nóng, Lan ___ khăn ra.", "options": ["cởi", "thắt", "đội"], "answer": "cởi" },
+        { "text": "Đúng hay sai: Cuối ngày, Lan mặc áo khoác và đeo găng tay trước khi về.", "options": ["Đúng", "Sai", "Bài đọc không nói"], "answer": "Đúng" }
+      ]
+    },
     "mcq": {
       "title": "Bài 4 · Trắc nghiệm",
       "instruction": "Chọn một đáp án. Kết quả hiện ngay sau mỗi câu.",

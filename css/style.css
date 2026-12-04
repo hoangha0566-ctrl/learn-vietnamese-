@@ -462,3 +462,19 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .snow i, .wind i, .wind b { display: none; }
 }
+
+/* Bài đọc */
+.reading { background: var(--surface-2); border-radius: 14px; padding: 16px 18px; max-width: 72ch; line-height: 1.8; }
+.reading p { margin: 0 0 10px; }
+.reading p:last-child { margin-bottom: 0; }
+.reading-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.reading-head h4 { font-size: 1.1rem; text-wrap: balance; }
+.vk { color: var(--vc); }
+.gloss { margin: 12px 0 4px; max-width: 72ch; }
+.gloss summary { cursor: pointer; font-weight: 700; }
+.gloss dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px 14px; margin: 8px 0 0; }
+.gloss dl div { display: flex; gap: 6px; flex-wrap: wrap; font-size: .92rem; }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 0; color: var(--muted); font-style: italic; }
+.q-head { margin: 16px 0 8px; font-size: 1rem; }
+.mcq-opts .opt { text-align: left; }

@@ -291,11 +291,26 @@
     pct === 1 ? Sfx.win() : Sfx.good();
   }
 
+  // Đoạn văn của bài đọc: [[động từ]] được tô màu theo động từ
+  function passageHTML(ex) {
+    const P = ex.passage;
+    if (!P) return '';
+    const plain = P.paragraphs.join(' ').replace(/\[\[|\]\]/g, '');
+    const para = (t) => esc(t).replace(/\[\[(.+?)\]\]/g, (_, v) => `<b class="vk" style="--vc:${verbColor(v)}">${v}</b>`);
+    return `<article class="reading">
+        <div class="reading-head"><h4>${esc(P.heading)}</h4>
+          <button class="speak" type="button" data-say="${esc(plain)}" aria-label="Nghe cả bài">🔊</button></div>
+        ${P.paragraphs.map((t) => `<p>${para(t)}</p>`).join('')}
+      </article>
+      ${P.glossary ? `<details class="gloss" open><summary>Từ mới</summary><dl>${P.glossary.map((g) => `<div><dt>${esc(g.word)}</dt><dd>${esc(g.en)}</dd></div>`).join('')}</dl></details>` : ''}
+      <h4 class="q-head">Câu hỏi</h4>`;
+  }
+
   function mcqExercise(root, ex) {
     let answered = 0, ok = 0;
     const render = () => {
       answered = 0; ok = 0;
-      const body = `<ol class="mcq">${ex.items.map((q, i) => `
+      const body = passageHTML(ex) + `<ol class="mcq">${ex.items.map((q, i) => `
         <li class="mcq-q" data-i="${i}">
           <p class="sent">${esc(q.text).replace('___', '<span class="blank">___</span>')}</p>
           <div class="mcq-opts">${q.options.map((o) => `<button class="opt" type="button" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -316,8 +331,8 @@
         if (ok_.includes(o.dataset.v)) o.classList.add('right');
       });
       if (!right) b.classList.add('wrong');
-      $('.blank', li).textContent = right ? b.dataset.v : ok_[0];
-      $('.blank', li).classList.add(right ? 'is-good' : 'is-bad');
+      const blank = $('.blank', li);
+      if (blank) { blank.textContent = right ? b.dataset.v : ok_[0]; blank.classList.add(right ? 'is-good' : 'is-bad'); }
       const note = q.note ? ` <small>${esc(q.note)}</small>` : '';
       $('.mcq-fb', li).innerHTML = (right ? '✓ Đúng rồi!' : `✗ Sai rồi. Đáp án đúng: <b>${ok_.map(esc).join(' / ')}</b>`) + note;
       right ? Sfx.good() : Sfx.bad();
@@ -329,7 +344,7 @@
 
   function renderExercises() {
     const E = D.exercises;
-    const defs = [['ex1', E.fill, 'fill'], ['ex2', E.match, 'match'], ['ex3', E.picture, 'pic'], ['ex4', E.mcq, 'mcq']];
+    const defs = [['ex1', E.fill, 'fill'], ['ex2', E.match, 'match'], ['ex3', E.picture, 'pic'], ['ex4', E.mcq, 'mcq'], ['ex5', E.reading, 'mcq']];
     $('#exList').innerHTML = defs.map(([id]) => `<div class="ex-card" id="${id}"></div>`).join('');
     $('#exJump').innerHTML = defs.map(([id, ex]) => `<button class="chip-btn" type="button" data-jump="${id}">${esc(ex.title.split('·')[0].trim())}</button>`).join('');
     $('#exJump').addEventListener('click', (e) => {
