@@ -1,6 +1,7 @@
 /*
  * DỮ LIỆU NỘI DUNG — sửa nội dung ở đây, không cần sửa code.
  * "answer" có thể là một chuỗi hoặc một mảng nhiều đáp án đúng, ví dụ ["đi", "đeo"].
+ * "readings": bài đọc; [[động từ]] được tô màu, các từ trong "glossary" tự được gạch chân để chạm xem nghĩa.
  * "alt" (thẻ flashcard, món đồ trong game): các động từ khác cũng đúng.
  * Phần bên phải dấu "=" là JSON thuần (có thể copy sang file .json).
  * Dùng .js thay vì .json để trang chạy được cả khi mở trực tiếp file index.html
@@ -97,39 +98,587 @@ window.APP_DATA = {
         { "emoji": "👓", "item": "kính",          "answer": "đeo" }
       ]
     },
-    "reading": {
-      "title": "Bài 5 · Bài đọc (B1)",
-      "instruction": "Đọc đoạn văn, rồi trả lời câu hỏi. Các động từ trang phục được tô màu. Kết quả hiện ngay sau mỗi câu.",
-      "passage": {
-        "heading": "Một ngày mùa đông ở Hà Nội",
-        "paragraphs": [
-          "Hà Nội vào tháng Mười Hai thường rất lạnh, có hôm nhiệt độ chỉ khoảng mười độ. Sáng nay, Lan dậy muộn nên phải chuẩn bị thật nhanh để đi làm. Trước khi ra khỏi nhà, cô [[mặc]] một chiếc áo len dày, [[mặc]] thêm áo khoác bên ngoài và [[quàng]] chiếc khăn đỏ mà mẹ đan cho.",
-          "Vì đi làm bằng xe máy, Lan còn [[đội]] mũ bảo hiểm, [[đeo]] khẩu trang và [[đi]] găng tay cho đỡ lạnh. Cô định [[đi]] đôi giày cao gót mới, nhưng trời mưa phùn, đường trơn, nên cô đổi sang đôi giày thể thao cho an toàn.",
-          "Đến công ty, Lan [[cởi]] áo khoác và treo lên móc. Hôm nay có cuộc họp với khách hàng nước ngoài, nên anh Minh, đồng nghiệp của cô, [[mặc]] com-lê và [[thắt]] cà vạt rất chỉnh tề. Lan cười: “Hôm nay anh trông như chú rể ấy!”",
-          "Buổi chiều, trời bỗng có nắng. Văn phòng đông người nên khá nóng. Lan [[cởi]] khăn ra, còn anh Minh cũng nới lỏng cà vạt. Cuối ngày, trước khi về, Lan lại [[mặc]] áo khoác, [[quàng]] khăn và [[đeo]] găng tay vào. Cô nghĩ: “Thời tiết Hà Nội mùa này thay đổi nhanh thật!”"
-        ],
-        "glossary": [
-          { "word": "áo len",        "en": "sweater" },
-          { "word": "đan",           "en": "to knit" },
-          { "word": "mũ bảo hiểm",   "en": "helmet" },
-          { "word": "khẩu trang",    "en": "face mask" },
-          { "word": "mưa phùn",      "en": "drizzle" },
-          { "word": "trơn",          "en": "slippery" },
-          { "word": "com-lê",        "en": "suit" },
-          { "word": "chỉnh tề",      "en": "neatly dressed" },
-          { "word": "nới lỏng",      "en": "to loosen" }
+    "readings": [
+      {
+        "title": "Bài 5 · Bài đọc A1",
+        "level": "A1",
+        "instruction": "Đọc đoạn văn, rồi trả lời câu hỏi. Chạm vào từ được gạch chân để xem nghĩa. · Read the text, then answer. Tap an underlined word to see its meaning.",
+        "passage": {
+          "heading": "Sáng nay của Mai",
+          "headingEn": "Mai's morning",
+          "paragraphs": [
+            "Hôm nay trời lạnh. Mai dậy lúc 6 giờ. Mai [[mặc]] áo len màu xanh và quần dài màu đen. Mai [[quàng]] khăn đỏ và [[đội]] mũ len. Mai [[đi]] tất trắng và [[đi]] giày. Mai [[đeo]] đồng hồ. Mai không [[đeo]] kính.",
+            "Đến lớp học, Mai [[cởi]] mũ ra. Lớp học ấm. Mai vui."
+          ],
+          "glossary": [
+            {
+              "word": "hôm nay",
+              "en": "today"
+            },
+            {
+              "word": "trời",
+              "en": "weather, sky"
+            },
+            {
+              "word": "lạnh",
+              "en": "cold"
+            },
+            {
+              "word": "dậy",
+              "en": "to get up"
+            },
+            {
+              "word": "giờ",
+              "en": "o'clock"
+            },
+            {
+              "word": "áo len",
+              "en": "sweater"
+            },
+            {
+              "word": "màu xanh",
+              "en": "blue / green"
+            },
+            {
+              "word": "quần dài",
+              "en": "long trousers"
+            },
+            {
+              "word": "màu đen",
+              "en": "black"
+            },
+            {
+              "word": "khăn",
+              "en": "scarf"
+            },
+            {
+              "word": "đỏ",
+              "en": "red"
+            },
+            {
+              "word": "mũ len",
+              "en": "woolly hat"
+            },
+            {
+              "word": "tất",
+              "en": "socks"
+            },
+            {
+              "word": "trắng",
+              "en": "white"
+            },
+            {
+              "word": "giày",
+              "en": "shoes"
+            },
+            {
+              "word": "đồng hồ",
+              "en": "watch"
+            },
+            {
+              "word": "không",
+              "en": "not"
+            },
+            {
+              "word": "kính",
+              "en": "glasses"
+            },
+            {
+              "word": "đến",
+              "en": "to arrive at"
+            },
+            {
+              "word": "lớp học",
+              "en": "classroom"
+            },
+            {
+              "word": "mũ",
+              "en": "hat"
+            },
+            {
+              "word": "ấm",
+              "en": "warm"
+            },
+            {
+              "word": "vui",
+              "en": "happy"
+            }
+          ]
+        },
+        "items": [
+          {
+            "text": "Hôm nay trời thế nào?",
+            "options": [
+              "lạnh",
+              "nóng",
+              "mưa"
+            ],
+            "answer": "lạnh"
+          },
+          {
+            "text": "Áo len của Mai màu gì?",
+            "options": [
+              "màu đen",
+              "màu xanh",
+              "màu đỏ"
+            ],
+            "answer": "màu xanh"
+          },
+          {
+            "text": "Mai ___ khăn đỏ.",
+            "options": [
+              "đội",
+              "quàng",
+              "đi"
+            ],
+            "answer": "quàng"
+          },
+          {
+            "text": "Mai ___ tất trắng.",
+            "options": [
+              "đi",
+              "mặc",
+              "quàng"
+            ],
+            "answer": "đi"
+          },
+          {
+            "text": "Đúng hay sai: Mai đeo kính.",
+            "options": [
+              "Đúng",
+              "Sai"
+            ],
+            "answer": "Sai"
+          },
+          {
+            "text": "Đến lớp học, Mai cởi gì ra?",
+            "options": [
+              "giày",
+              "khăn",
+              "mũ"
+            ],
+            "answer": "mũ"
+          }
         ]
       },
-      "items": [
-        { "text": "Vì sao sáng nay Lan phải chuẩn bị thật nhanh?", "options": ["Vì cô dậy muộn.", "Vì trời mưa phùn.", "Vì cô có cuộc họp sớm."], "answer": "Vì cô dậy muộn." },
-        { "text": "Ai đã đan chiếc khăn đỏ cho Lan?", "options": ["Anh Minh", "Mẹ của Lan", "Lan tự đan"], "answer": "Mẹ của Lan" },
-        { "text": "Vì sao Lan không đi đôi giày cao gót mới?", "options": ["Vì giày bị hỏng.", "Vì đường trơn do mưa phùn.", "Vì công ty không cho phép."], "answer": "Vì đường trơn do mưa phùn." },
-        { "text": "Khi đi xe máy, Lan ___ khẩu trang.", "options": ["mặc", "quàng", "đeo"], "answer": "đeo" },
-        { "text": "Vì sao anh Minh mặc com-lê và thắt cà vạt?", "options": ["Vì hôm nay là đám cưới của anh.", "Vì có cuộc họp với khách hàng nước ngoài.", "Vì trời lạnh."], "answer": "Vì có cuộc họp với khách hàng nước ngoài." },
-        { "text": "Buổi chiều văn phòng nóng, Lan ___ khăn ra.", "options": ["cởi", "thắt", "đội"], "answer": "cởi" },
-        { "text": "Đúng hay sai: Cuối ngày, Lan mặc áo khoác và đeo găng tay trước khi về.", "options": ["Đúng", "Sai", "Bài đọc không nói"], "answer": "Đúng" }
-      ]
-    },
+      {
+        "title": "Bài 6 · Bài đọc A2",
+        "level": "A2",
+        "instruction": "Đọc đoạn văn, rồi trả lời câu hỏi. Chạm vào từ được gạch chân để xem nghĩa. · Read the text, then answer. Tap an underlined word to see its meaning.",
+        "passage": {
+          "heading": "Chuyến đi Đà Lạt",
+          "headingEn": "A trip to Đà Lạt",
+          "paragraphs": [
+            "Tuần trước, Nam và chị gái đi du lịch Đà Lạt. Ở TP. Hồ Chí Minh trời rất nóng, nên lúc ra sân bay, Nam chỉ [[mặc]] áo cộc, quần đùi và [[đi]] dép. Chị Lan thì mang theo một chiếc va li to.",
+            "Khi đến Đà Lạt, Nam thấy rất lạnh vì buổi tối chỉ khoảng 14 độ. Chị Lan cười và mở va li. Trong va li có áo khoác, khăn, mũ len và găng tay cho cả hai người. Nam [[mặc]] áo khoác ngay, [[quàng]] khăn và [[đội]] mũ len. Anh cũng [[cởi]] dép ra, [[đi]] tất và [[đi]] giày.",
+            "Ngày hôm sau, trời nắng đẹp. Hai chị em đi bộ quanh hồ Xuân Hương. Buổi trưa hơi nóng, nên Nam [[cởi]] áo khoác ra và [[đeo]] kính râm. Nam nói: “Lần sau đi Đà Lạt, em sẽ tự mang áo ấm!”"
+          ],
+          "glossary": [
+            {
+              "word": "tuần trước",
+              "en": "last week"
+            },
+            {
+              "word": "chị gái",
+              "en": "older sister"
+            },
+            {
+              "word": "du lịch",
+              "en": "to travel"
+            },
+            {
+              "word": "nóng",
+              "en": "hot"
+            },
+            {
+              "word": "sân bay",
+              "en": "airport"
+            },
+            {
+              "word": "áo cộc",
+              "en": "T-shirt"
+            },
+            {
+              "word": "quần đùi",
+              "en": "shorts"
+            },
+            {
+              "word": "dép",
+              "en": "sandals"
+            },
+            {
+              "word": "mang theo",
+              "en": "to bring along"
+            },
+            {
+              "word": "va li",
+              "en": "suitcase"
+            },
+            {
+              "word": "lạnh",
+              "en": "cold"
+            },
+            {
+              "word": "buổi tối",
+              "en": "evening"
+            },
+            {
+              "word": "độ",
+              "en": "degree (temperature)"
+            },
+            {
+              "word": "cười",
+              "en": "to laugh, smile"
+            },
+            {
+              "word": "mở",
+              "en": "to open"
+            },
+            {
+              "word": "áo khoác",
+              "en": "coat, jacket"
+            },
+            {
+              "word": "khăn",
+              "en": "scarf"
+            },
+            {
+              "word": "mũ len",
+              "en": "woolly hat"
+            },
+            {
+              "word": "găng tay",
+              "en": "gloves"
+            },
+            {
+              "word": "ngay",
+              "en": "right away"
+            },
+            {
+              "word": "tất",
+              "en": "socks"
+            },
+            {
+              "word": "giày",
+              "en": "shoes"
+            },
+            {
+              "word": "ngày hôm sau",
+              "en": "the next day"
+            },
+            {
+              "word": "nắng",
+              "en": "sunny"
+            },
+            {
+              "word": "đi bộ",
+              "en": "to walk"
+            },
+            {
+              "word": "hồ",
+              "en": "lake"
+            },
+            {
+              "word": "buổi trưa",
+              "en": "noon, midday"
+            },
+            {
+              "word": "kính râm",
+              "en": "sunglasses"
+            },
+            {
+              "word": "lần sau",
+              "en": "next time"
+            },
+            {
+              "word": "tự",
+              "en": "by oneself"
+            },
+            {
+              "word": "áo ấm",
+              "en": "warm clothes"
+            }
+          ]
+        },
+        "items": [
+          {
+            "text": "Khi ra sân bay, Nam mặc gì?",
+            "options": [
+              "Áo khoác và quần dài.",
+              "Áo cộc và quần đùi.",
+              "Áo len và quần dài."
+            ],
+            "answer": "Áo cộc và quần đùi."
+          },
+          {
+            "text": "Vì sao Nam thấy lạnh ở Đà Lạt?",
+            "options": [
+              "Vì trời mưa to.",
+              "Vì Nam bị ốm.",
+              "Vì buổi tối chỉ khoảng 14 độ."
+            ],
+            "answer": "Vì buổi tối chỉ khoảng 14 độ."
+          },
+          {
+            "text": "Ai mang áo ấm cho Nam?",
+            "options": [
+              "Chị Lan",
+              "Nam tự mang",
+              "Mẹ của Nam"
+            ],
+            "answer": "Chị Lan"
+          },
+          {
+            "text": "Nam ___ dép ra và đi giày.",
+            "options": [
+              "đeo",
+              "cởi",
+              "mặc"
+            ],
+            "answer": "cởi"
+          },
+          {
+            "text": "Buổi trưa, Nam ___ kính râm.",
+            "options": [
+              "đội",
+              "quàng",
+              "đeo"
+            ],
+            "answer": "đeo"
+          },
+          {
+            "text": "Đúng hay sai: Buổi trưa, Nam mặc thêm áo khoác.",
+            "options": [
+              "Đúng",
+              "Sai",
+              "Bài đọc không nói"
+            ],
+            "answer": "Sai"
+          }
+        ]
+      },
+      {
+        "title": "Bài 7 · Bài đọc B1",
+        "instruction": "Đọc đoạn văn, rồi trả lời câu hỏi. Chạm vào từ được gạch chân để xem nghĩa. · Read the text, then answer. Tap an underlined word to see its meaning.",
+        "passage": {
+          "heading": "Một ngày mùa đông ở Hà Nội",
+          "paragraphs": [
+            "Hà Nội vào tháng Mười Hai thường rất lạnh, có hôm nhiệt độ chỉ khoảng mười độ. Sáng nay, Lan dậy muộn nên phải chuẩn bị thật nhanh để đi làm. Trước khi ra khỏi nhà, cô [[mặc]] một chiếc áo len dày, [[mặc]] thêm áo khoác bên ngoài và [[quàng]] chiếc khăn đỏ mà mẹ đan cho.",
+            "Vì đi làm bằng xe máy, Lan còn [[đội]] mũ bảo hiểm, [[đeo]] khẩu trang và [[đi]] găng tay cho đỡ lạnh. Cô định [[đi]] đôi giày cao gót mới, nhưng trời mưa phùn, đường trơn, nên cô đổi sang đôi giày thể thao cho an toàn.",
+            "Đến công ty, Lan [[cởi]] áo khoác và treo lên móc. Hôm nay có cuộc họp với khách hàng nước ngoài, nên anh Minh, đồng nghiệp của cô, [[mặc]] com-lê và [[thắt]] cà vạt rất chỉnh tề. Lan cười: “Hôm nay anh trông như chú rể ấy!”",
+            "Buổi chiều, trời bỗng có nắng. Văn phòng đông người nên khá nóng. Lan [[cởi]] khăn ra, còn anh Minh cũng nới lỏng cà vạt. Cuối ngày, trước khi về, Lan lại [[mặc]] áo khoác, [[quàng]] khăn và [[đeo]] găng tay vào. Cô nghĩ: “Thời tiết Hà Nội mùa này thay đổi nhanh thật!”"
+          ],
+          "glossary": [
+            {
+              "word": "tháng Mười Hai",
+              "en": "December"
+            },
+            {
+              "word": "nhiệt độ",
+              "en": "temperature"
+            },
+            {
+              "word": "độ",
+              "en": "degree"
+            },
+            {
+              "word": "dậy muộn",
+              "en": "to get up late"
+            },
+            {
+              "word": "chuẩn bị",
+              "en": "to get ready"
+            },
+            {
+              "word": "đi làm",
+              "en": "to go to work"
+            },
+            {
+              "word": "áo len",
+              "en": "sweater"
+            },
+            {
+              "word": "áo khoác",
+              "en": "coat, jacket"
+            },
+            {
+              "word": "đan",
+              "en": "to knit"
+            },
+            {
+              "word": "khăn",
+              "en": "scarf"
+            },
+            {
+              "word": "xe máy",
+              "en": "motorbike"
+            },
+            {
+              "word": "mũ bảo hiểm",
+              "en": "helmet"
+            },
+            {
+              "word": "khẩu trang",
+              "en": "face mask"
+            },
+            {
+              "word": "găng tay",
+              "en": "gloves"
+            },
+            {
+              "word": "đỡ lạnh",
+              "en": "less cold"
+            },
+            {
+              "word": "giày cao gót",
+              "en": "high heels"
+            },
+            {
+              "word": "mưa phùn",
+              "en": "drizzle"
+            },
+            {
+              "word": "trơn",
+              "en": "slippery"
+            },
+            {
+              "word": "giày thể thao",
+              "en": "trainers, sneakers"
+            },
+            {
+              "word": "an toàn",
+              "en": "safe"
+            },
+            {
+              "word": "treo",
+              "en": "to hang"
+            },
+            {
+              "word": "móc",
+              "en": "hook"
+            },
+            {
+              "word": "cuộc họp",
+              "en": "meeting"
+            },
+            {
+              "word": "khách hàng",
+              "en": "client, customer"
+            },
+            {
+              "word": "đồng nghiệp",
+              "en": "colleague"
+            },
+            {
+              "word": "com-lê",
+              "en": "suit"
+            },
+            {
+              "word": "cà vạt",
+              "en": "necktie"
+            },
+            {
+              "word": "chỉnh tề",
+              "en": "neatly dressed"
+            },
+            {
+              "word": "chú rể",
+              "en": "bridegroom"
+            },
+            {
+              "word": "bỗng",
+              "en": "suddenly"
+            },
+            {
+              "word": "nắng",
+              "en": "sunny, sunshine"
+            },
+            {
+              "word": "văn phòng",
+              "en": "office"
+            },
+            {
+              "word": "nới lỏng",
+              "en": "to loosen"
+            },
+            {
+              "word": "thời tiết",
+              "en": "weather"
+            },
+            {
+              "word": "thay đổi",
+              "en": "to change"
+            }
+          ]
+        },
+        "items": [
+          {
+            "text": "Vì sao sáng nay Lan phải chuẩn bị thật nhanh?",
+            "options": [
+              "Vì cô dậy muộn.",
+              "Vì trời mưa phùn.",
+              "Vì cô có cuộc họp sớm."
+            ],
+            "answer": "Vì cô dậy muộn."
+          },
+          {
+            "text": "Ai đã đan chiếc khăn đỏ cho Lan?",
+            "options": [
+              "Anh Minh",
+              "Mẹ của Lan",
+              "Lan tự đan"
+            ],
+            "answer": "Mẹ của Lan"
+          },
+          {
+            "text": "Vì sao Lan không đi đôi giày cao gót mới?",
+            "options": [
+              "Vì giày bị hỏng.",
+              "Vì đường trơn do mưa phùn.",
+              "Vì công ty không cho phép."
+            ],
+            "answer": "Vì đường trơn do mưa phùn."
+          },
+          {
+            "text": "Khi đi xe máy, Lan ___ khẩu trang.",
+            "options": [
+              "mặc",
+              "quàng",
+              "đeo"
+            ],
+            "answer": "đeo"
+          },
+          {
+            "text": "Vì sao anh Minh mặc com-lê và thắt cà vạt?",
+            "options": [
+              "Vì hôm nay là đám cưới của anh.",
+              "Vì có cuộc họp với khách hàng nước ngoài.",
+              "Vì trời lạnh."
+            ],
+            "answer": "Vì có cuộc họp với khách hàng nước ngoài."
+          },
+          {
+            "text": "Buổi chiều văn phòng nóng, Lan ___ khăn ra.",
+            "options": [
+              "cởi",
+              "thắt",
+              "đội"
+            ],
+            "answer": "cởi"
+          },
+          {
+            "text": "Đúng hay sai: Cuối ngày, Lan mặc áo khoác và đeo găng tay trước khi về.",
+            "options": [
+              "Đúng",
+              "Sai",
+              "Bài đọc không nói"
+            ],
+            "answer": "Đúng"
+          }
+        ],
+        "level": "B1"
+      }
+    ],
     "mcq": {
       "title": "Bài 4 · Trắc nghiệm",
       "instruction": "Chọn một đáp án. Kết quả hiện ngay sau mỗi câu.",

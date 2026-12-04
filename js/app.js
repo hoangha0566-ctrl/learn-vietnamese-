@@ -291,20 +291,71 @@
     pct === 1 ? Sfx.win() : Sfx.good();
   }
 
-  // Đoạn văn của bài đọc: [[động từ]] được tô màu theo động từ
+  // Đoạn văn của bài đọc:
+  // - [[động từ]] được tô màu theo động từ, chạm vào xem nghĩa;
+  // - các từ trong "glossary" tự được gạch chân, chạm vào xem nghĩa (cụm dài được ưu tiên).
+  const reEsc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   function passageHTML(ex) {
     const P = ex.passage;
     if (!P) return '';
     const plain = P.paragraphs.join(' ').replace(/\[\[|\]\]/g, '');
-    const para = (t) => esc(t).replace(/\[\[(.+?)\]\]/g, (_, v) => `<b class="vk" style="--vc:${verbColor(v)}">${v}</b>`);
-    return `<article class="reading">
-        <div class="reading-head"><h4>${esc(P.heading)}</h4>
+    const gloss = P.glossary || [];
+    const meaning = new Map(gloss.map((g) => [g.word.toLocaleLowerCase('vi'), g.en]));
+    const words = gloss.map((g) => g.word).sort((x, y) => y.length - x.length).map(reEsc);
+    const re = words.length ? new RegExp(`(?<![\\p{L}\\p{M}])(${words.join('|')})(?![\\p{L}\\p{M}])`, 'giu') : null;
+    const wordBtn = (shown, en, color) =>
+      `<button type="button" class="gw${color ? ' vk' : ''}"${color ? ` style="--vc:${color}"` : ''} data-w="${esc(shown)}" data-en="${esc(en)}">${esc(shown)}</button>`;
+    const plainPart = (t) => {
+      if (!re) return esc(t);
+      let out = '', last = 0;
+      t.replace(re, (m, _w, off) => {
+        out += esc(t.slice(last, off)) + wordBtn(m, meaning.get(m.toLocaleLowerCase('vi')) || '');
+        last = off + m.length; return m;
+      });
+      return out + esc(t.slice(last));
+    };
+    const para = (t) => t.split(/(\[\[.+?\]\])/).map((seg) => {
+      const m = seg.match(/^\[\[(.+?)\]\]$/);
+      if (!m) return plainPart(seg);
+      const v = (D.verbs.find((x) => x.verb === m[1]) || {});
+      return wordBtn(m[1], v.en || '', verbColor(m[1]));
+    }).join('');
+    return `<article class="reading" lang="vi">
+        <div class="reading-head"><div><span class="lvl">${esc(ex.level || '')}</span><h4>${esc(P.heading)}</h4>${P.headingEn ? `<small>${esc(P.headingEn)}</small>` : ''}</div>
           <button class="speak" type="button" data-say="${esc(plain)}" aria-label="Nghe cả bài">🔊</button></div>
         ${P.paragraphs.map((t) => `<p>${para(t)}</p>`).join('')}
+        <p class="tap-hint">👆 Chạm vào từ được gạch chân để xem nghĩa · <i>Tap an underlined word for its meaning</i></p>
       </article>
-      ${P.glossary ? `<details class="gloss" open><summary>Từ mới</summary><dl>${P.glossary.map((g) => `<div><dt>${esc(g.word)}</dt><dd>${esc(g.en)}</dd></div>`).join('')}</dl></details>` : ''}
-      <h4 class="q-head">Câu hỏi</h4>`;
+      ${gloss.length ? `<details class="gloss"><summary>Từ mới · New words (${gloss.length})</summary><dl>${gloss.map((g) => `<div><dt>${esc(g.word)}</dt><dd>${esc(g.en)}</dd></div>`).join('')}</dl></details>` : ''}
+      <h4 class="q-head">Câu hỏi · Questions</h4>`;
   }
+
+  // Bong bóng giải nghĩa khi chạm vào một từ trong bài đọc
+  const pop = document.createElement('div');
+  pop.className = 'word-pop'; pop.hidden = true; pop.setAttribute('role', 'status');
+  document.body.appendChild(pop);
+  let popFor = null;
+  const hidePop = () => { pop.hidden = true; if (popFor) popFor.classList.remove('on'); popFor = null; };
+  document.addEventListener('click', (e) => {
+    const w = e.target.closest('.gw');
+    if (!w) { if (!e.target.closest('.word-pop')) hidePop(); return; }
+    if (popFor === w) { hidePop(); return; }
+    hidePop();
+    popFor = w; w.classList.add('on');
+    pop.innerHTML = `<b>${esc(w.dataset.w)}</b><span>${esc(w.dataset.en || '—')}</span>
+      <button class="speak sm" type="button" data-say="${esc(w.dataset.w)}" aria-label="Nghe">🔊</button>`;
+    pop.hidden = false;
+    const r = w.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight;
+    const left = Math.max(8, Math.min(r.left + r.width / 2 - pw / 2, document.documentElement.clientWidth - pw - 8));
+    const above = r.top - ph - 10 > 70;
+    pop.classList.toggle('below', !above);
+    pop.style.left = left + window.scrollX + 'px';
+    pop.style.top = (above ? r.top - ph - 10 : r.bottom + 10) + window.scrollY + 'px';
+    pop.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+    Speech.say(w.dataset.w);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hidePop(); });
+  window.addEventListener('resize', hidePop);
 
   function mcqExercise(root, ex) {
     let answered = 0, ok = 0;
@@ -344,9 +395,10 @@
 
   function renderExercises() {
     const E = D.exercises;
-    const defs = [['ex1', E.fill, 'fill'], ['ex2', E.match, 'match'], ['ex3', E.picture, 'pic'], ['ex4', E.mcq, 'mcq'], ['ex5', E.reading, 'mcq']];
+    const defs = [['ex1', E.fill, 'fill'], ['ex2', E.match, 'match'], ['ex3', E.picture, 'pic'], ['ex4', E.mcq, 'mcq'],
+      ...(E.readings || []).map((r, i) => ['ex' + (5 + i), r, 'mcq'])];
     $('#exList').innerHTML = defs.map(([id]) => `<div class="ex-card" id="${id}"></div>`).join('');
-    $('#exJump').innerHTML = defs.map(([id, ex]) => `<button class="chip-btn" type="button" data-jump="${id}">${esc(ex.title.split('·')[0].trim())}</button>`).join('');
+    $('#exJump').innerHTML = defs.map(([id, ex]) => `<button class="chip-btn" type="button" data-jump="${id}">${esc(ex.title.split('·')[0].trim())}${ex.level ? ' · ' + esc(ex.level) : ''}</button>`).join('');
     $('#exJump').addEventListener('click', (e) => {
       const b = e.target.closest('[data-jump]');
       if (b) $('#' + b.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' });

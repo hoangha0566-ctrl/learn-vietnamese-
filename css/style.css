@@ -478,3 +478,22 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
 .gloss dd { margin: 0; color: var(--muted); font-style: italic; }
 .q-head { margin: 16px 0 8px; font-size: 1rem; }
 .mcq-opts .opt { text-align: left; }
+
+/* Từ chạm-xem-nghĩa trong bài đọc */
+.gw { font: inherit; color: inherit; background: none; border: 0; padding: 0 1px; margin: 0; cursor: pointer;
+  border-bottom: 2px dotted color-mix(in srgb, var(--primary) 55%, transparent); border-radius: 3px; line-height: inherit; }
+.gw:hover, .gw.on { background: color-mix(in srgb, var(--primary) 16%, transparent); }
+.gw.vk { color: var(--vc); font-weight: 700; border-bottom-color: color-mix(in srgb, var(--vc) 60%, transparent); }
+.gw.vk.on, .gw.vk:hover { background: color-mix(in srgb, var(--vc) 16%, transparent); }
+.word-pop { position: absolute; z-index: 60; display: flex; align-items: center; gap: 10px; max-width: min(320px, calc(100vw - 16px));
+  background: var(--text); color: var(--bg); padding: 8px 8px 8px 14px; border-radius: 12px; box-shadow: 0 10px 26px rgba(0,0,0,.25); animation: pop .2s; }
+.word-pop b { font-size: 1.05rem; }
+.word-pop span { flex: 1; font-style: italic; }
+.word-pop .speak { background: color-mix(in srgb, var(--bg) 18%, transparent); color: var(--bg); }
+.word-pop::after { content: ""; position: absolute; left: calc(var(--ax, 50%) - 7px); top: 100%; border: 7px solid transparent; border-top-color: var(--text); }
+.word-pop.below::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--text); }
+.reading-head small { display: block; color: var(--muted); font-style: italic; }
+.lvl { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; padding: 1px 8px; border-radius: 99px;
+  background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); margin-bottom: 4px; }
+.lvl:empty { display: none; }
+.tap-hint { font-size: .85rem; color: var(--muted); margin-top: 6px !important; line-height: 1.5; }
