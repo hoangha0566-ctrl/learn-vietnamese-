@@ -497,3 +497,23 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); margin-bottom: 4px; }
 .lvl:empty { display: none; }
 .tap-hint { font-size: .85rem; color: var(--muted); margin-top: 6px !important; line-height: 1.5; }
+
+/* Bài tự luận */
+.free { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 18px; }
+.free-q .sent { margin: 0 0 8px; }
+.free-q .sent i { color: var(--muted); }
+.free-ta { width: 100%; min-height: 84px; resize: vertical; font: inherit; color: var(--text); background: var(--surface-2);
+  border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+.free-ta:focus { outline: none; border-color: var(--primary); }
+.free-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.free-fb:empty { display: none; }
+.free-fb { margin-top: 10px; animation: pop .3s; }
+.free-sum { font-weight: 700; padding: 8px 12px; border-radius: 10px; margin: 0 0 8px; }
+.free-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.free-list li { padding: 4px 10px; border-radius: 10px; font-weight: 600; }
+.free-list li.ok { background: var(--good-bg); color: var(--good); }
+.free-list li.no { background: var(--bad-bg); color: var(--bad); }
+.free-list small { font-weight: 400; color: var(--muted); }
+.free-fb .warn, .free-q > .free-fb > .warn { background: var(--warn-bg); padding: 8px 12px; border-radius: 10px; margin: 8px 0 0; }
+.free-hint { margin: 8px 0 0; }
+.free-sample { background: var(--surface-2); padding: 10px 12px; border-radius: 12px; margin: 10px 0 0; line-height: 1.7; }

@@ -393,10 +393,105 @@
     render();
   }
 
+  /* ---------- Bài tự luận: đọc câu trả lời, tìm cặp "động từ + món đồ" ---------- */
+  const VERB_RE_SRC = '(mặc(?!\\s+dù)|đội|đi|đeo|quàng|thắt|cởi|mang(?!\\s+theo))';
+  const B_ = '(?<![\\p{L}\\p{M}])', E_ = '(?![\\p{L}\\p{M}])';
+  // Từ có thể đứng giữa "đi" và món đồ: "đi một đôi giày", "đi thêm tất"
+  const FILLER = /^(?:\s|,|một|hai|ba|cái|chiếc|đôi|bộ|thêm|cả|những|các|vào)*$/u;
+
+  function analyzeFree(text, lex) {
+    const forms = [];
+    lex.forEach((l) => [l.item, ...(l.alias || [])].forEach((f) => forms.push([f.toLocaleLowerCase('vi'), l])));
+    forms.sort((a, b) => b[0].length - a[0].length);
+    const byForm = new Map(forms);
+    const itemRe = new RegExp(`${B_}(${forms.map((f) => reEsc(f[0])).join('|')})${E_}`, 'gu');
+    const verbRe = new RegExp(`${B_}${VERB_RE_SRC}${E_}`, 'gu');
+    const out = [];
+    text.toLocaleLowerCase('vi').split(/[.!?;\n]+/).forEach((s) => {
+      const items = [...s.matchAll(itemRe)].map((m) => ({ k: 'i', i: m.index, end: m.index + m[0].length, w: m[0] }));
+      const verbs = [...s.matchAll(verbRe)]
+        .map((m) => ({ k: 'v', i: m.index, end: m.index + m[1].length, w: m[1] }))
+        .filter((v) => !items.some((it) => v.i < it.end && v.end > it.i)) // "quàng" trong "khăn quàng"
+        .filter((v) => {
+          if (v.w !== 'đi' && v.w !== 'mang') return true; // "đi làm", "đi bộ" không phải mang đồ
+          const nx = items.find((it) => it.i >= v.end);
+          return nx && FILLER.test(s.slice(v.end, nx.i));
+        });
+      let cur = null, neg = false;
+      [...items, ...verbs].sort((a, b) => a.i - b.i).forEach((e) => {
+        if (e.k === 'v') { cur = e.w; neg = /(?:không|chẳng|chưa)\s+$/u.test(s.slice(Math.max(0, e.i - 9), e.i)); }
+        else out.push({ item: byForm.get(e.w), form: e.w, verb: cur, neg });
+      });
+    });
+    return out;
+  }
+
+  function freeExercise(root, ex) {
+    const lex = ex.lexicon;
+    const findLex = (name) => lex.find((l) => l.item === name);
+    const V = (v) => `<span class="vtag" style="--vc:${verbColor(v)}">${esc(v)}</span>`;
+    const render = () => {
+      const body = `<ol class="free">${ex.prompts.map((q, i) => `
+        <li class="free-q" data-i="${i}">
+          <p class="sent"><b>${esc(q.q)}</b><br><i>${esc(q.qEn)}</i></p>
+          <textarea id="free-${i}" class="free-ta" rows="3" lang="vi" placeholder="Ví dụ: Tôi mặc …, tôi đội …, tôi đi …"></textarea>
+          <div class="free-btns">
+            <button class="btn primary" type="button" data-act="fcheck">✓ Kiểm tra</button>
+            <button class="btn ghost" type="button" data-act="fsample">💬 Câu trả lời mẫu</button>
+          </div>
+          <div class="free-fb" aria-live="polite"></div>
+          <p class="free-sample" hidden>💬 ${esc(q.sample)} <button class="speak sm" type="button" data-say="${esc(q.sample)}" aria-label="Nghe câu mẫu">🔊</button></p>
+        </li>`).join('')}</ol>`;
+      root.innerHTML = exShell(root.id, ex, body, false);
+    };
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      if (b.dataset.act === 'reset') { render(); return; }
+      const li = b.closest('.free-q'), q = ex.prompts[+li.dataset.i];
+      if (b.dataset.act === 'fsample') { const sp = $('.free-sample', li); sp.hidden = !sp.hidden; return; }
+      const text = $('.free-ta', li).value.trim(), fb = $('.free-fb', li);
+      if (!text) { fb.innerHTML = '<p class="warn">✍️ Hãy viết câu trả lời trước nhé. · <i>Write your answer first.</i></p>'; return; }
+      const found = analyzeFree(text, lex);
+      if (!found.length) {
+        fb.innerHTML = '<p class="warn">🤔 Mình chưa thấy món đồ nào. Hãy viết câu có <b>động từ + món đồ</b>, ví dụ “Tôi mặc áo khoác”. · <i>No clothing items found. Write verb + item.</i></p>';
+        return;
+      }
+      const seen = new Set(), rows = [];
+      let bad = 0;
+      found.forEach((r) => {
+        const key = r.item.item + '|' + r.verb + '|' + r.neg;
+        if (seen.has(key)) return; seen.add(key);
+        const okV = r.item.verbs, right = okV.join(' / ');
+        const neg = r.neg ? 'không ' : '';
+        if (!r.verb) { bad++; rows.push(`<li class="no">⚠️ <b>${esc(r.form)}</b>: thiếu động từ → ${okV.map(V).join(' / ')} ${esc(r.form)}</li>`); }
+        else if (okV.includes(r.verb) || r.verb === 'cởi') rows.push(`<li class="ok">✓ ${neg}${V(r.verb)} ${esc(r.form)}</li>`);
+        else if (r.verb === 'mang' && okV.includes('đi')) rows.push(`<li class="ok">✓ mang ${esc(r.form)} <small>(cách nói miền Nam; trong bài dùng “đi ${esc(r.form)}”)</small></li>`);
+        else { bad++; rows.push(`<li class="no">✗ ${neg}${esc(r.verb)} ${esc(r.form)} → <b>${neg}${esc(right)} ${esc(r.form)}</b></li>`); }
+      });
+      const wornNames = new Set(found.filter((r) => r.verb && r.verb !== 'cởi' && !r.neg).map((r) => r.item.item));
+      const mentioned = new Set(found.filter((r) => !r.neg).map((r) => r.item.item));
+      const misfit = (q.avoid || []).filter((x) => wornNames.has(x));
+      const missing = (q.recommend || []).filter((g) => !g.split('|').some((x) => mentioned.has(x)));
+      const sugg = missing.map((g) => { const x = g.split('|')[0], l = findLex(x); return `${l ? V(l.verbs[0]) : ''} ${esc(x)}`; });
+      const allGood = !bad && !misfit.length;
+      fb.innerHTML = `
+        <p class="free-sum ${allGood ? 'is-good' : 'is-bad'}">${allGood
+          ? `🎉 Dùng động từ đúng hết rồi! (${rows.length} cụm) · <i>All verbs correct!</i>`
+          : `Có ${bad + misfit.length} chỗ cần sửa. · <i>${bad + misfit.length} thing(s) to fix.</i>`}</p>
+        <ul class="free-list">${rows.join('')}</ul>
+        ${misfit.map((x) => `<p class="warn">🤨 <b>${esc(x)}</b> không hợp với tình huống này. · <i>Not a good fit here.</i></p>`).join('')}
+        ${sugg.length ? `<p class="free-hint">💡 Có thể thêm · <i>You could add:</i> ${sugg.join(', ')}</p>` : ''}`;
+      allGood ? Sfx.good() : Sfx.bad();
+    });
+    render();
+  }
+
   function renderExercises() {
     const E = D.exercises;
     const defs = [['ex1', E.fill, 'fill'], ['ex2', E.match, 'match'], ['ex3', E.picture, 'pic'], ['ex4', E.mcq, 'mcq'],
-      ...(E.readings || []).map((r, i) => ['ex' + (5 + i), r, 'mcq'])];
+      ...(E.readings || []).map((r, i) => ['ex' + (5 + i), r, 'mcq']),
+      ...(E.free ? [['ex' + (5 + (E.readings || []).length), E.free, 'free']] : [])];
     $('#exList').innerHTML = defs.map(([id]) => `<div class="ex-card" id="${id}"></div>`).join('');
     $('#exJump').innerHTML = defs.map(([id, ex]) => `<button class="chip-btn" type="button" data-jump="${id}">${esc(ex.title.split('·')[0].trim())}${ex.level ? ' · ' + esc(ex.level) : ''}</button>`).join('');
     $('#exJump').addEventListener('click', (e) => {
@@ -405,7 +500,9 @@
     });
     defs.forEach(([id, ex, kind]) => {
       const root = $('#' + id);
-      kind === 'mcq' ? mcqExercise(root, ex) : selectExercise(root, ex, kind);
+      if (kind === 'mcq') mcqExercise(root, ex);
+      else if (kind === 'free') freeExercise(root, ex);
+      else selectExercise(root, ex, kind);
     });
   }
 

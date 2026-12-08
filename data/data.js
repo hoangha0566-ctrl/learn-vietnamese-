@@ -2,6 +2,7 @@
  * DỮ LIỆU NỘI DUNG — sửa nội dung ở đây, không cần sửa code.
  * "answer" có thể là một chuỗi hoặc một mảng nhiều đáp án đúng, ví dụ ["đi", "đeo"].
  * "readings": bài đọc; [[động từ]] được tô màu, các từ trong "glossary" tự được gạch chân để chạm xem nghĩa.
+ * "free": bài tự luận; "lexicon" = món đồ + động từ đúng, "recommend" ("a|b" = một trong các món), "avoid" = món không hợp tình huống.
  * "alt" (thẻ flashcard, món đồ trong game): các động từ khác cũng đúng.
  * Phần bên phải dấu "=" là JSON thuần (có thể copy sang file .json).
  * Dùng .js thay vì .json để trang chạy được cả khi mở trực tiếp file index.html
@@ -25,7 +26,9 @@ window.APP_DATA = {
     { "word": "găng tay", "emoji": "🧤", "en": "gloves",                   "verb": "đi", "alt": ["đeo"], "example": "Mùa đông, tôi đi găng tay.",         "exampleEn": "In winter I wear gloves." },
     { "word": "đồng hồ",  "emoji": "⌚", "en": "watch",                    "verb": "đeo",  "example": "Cô ấy đeo đồng hồ đẹp lắm.",         "exampleEn": "She wears a very nice watch." },
     { "word": "kính",     "emoji": "👓", "en": "glasses",                  "verb": "đeo",  "example": "Bạn ấy đeo kính để đọc sách.",       "exampleEn": "He wears glasses to read." },
-    { "word": "nhẫn",     "emoji": "💍", "en": "ring",                     "verb": "đeo",  "example": "Chị ấy đeo nhẫn cưới.",              "exampleEn": "She wears a wedding ring." }
+    { "word": "nhẫn",     "emoji": "💍", "en": "ring",                     "verb": "đeo",  "example": "Chị ấy đeo nhẫn cưới.",              "exampleEn": "She wears a wedding ring." },
+    { "word": "vòng cổ",  "emoji": "💎", "en": "necklace",                 "verb": "đeo",  "example": "Cô dâu đeo vòng cổ ngọc trai.",      "exampleEn": "The bride is wearing a pearl necklace." },
+    { "word": "vòng tay", "emoji": "📿", "en": "bracelet",                 "verb": "đeo",  "example": "Em bé đeo vòng tay bạc.",            "exampleEn": "The baby wears a silver bracelet." }
   ],
 
   "verbs": [
@@ -39,7 +42,7 @@ window.APP_DATA = {
       "items": [ { "name": "giày", "emoji": "👟" }, { "name": "tất", "emoji": "🧦" }, { "name": "găng tay", "emoji": "🧤" } ],
       "example": "Em đi tất trước khi đi giày.", "exampleEn": "I put on socks before shoes." },
     { "verb": "đeo",   "color": "#8b5cf6", "en": "to wear (accessories)",             "tip": "Phụ kiện: đồng hồ, kính, nhẫn…",
-      "items": [ { "name": "đồng hồ", "emoji": "⌚" }, { "name": "kính", "emoji": "👓" }, { "name": "nhẫn", "emoji": "💍" }, { "name": "vòng tay", "emoji": "📿" }, { "name": "găng tay", "emoji": "🧤" } ],
+      "items": [ { "name": "đồng hồ", "emoji": "⌚" }, { "name": "kính", "emoji": "👓" }, { "name": "nhẫn", "emoji": "💍" }, { "name": "vòng cổ", "emoji": "💎" }, { "name": "vòng tay", "emoji": "📿" }, { "name": "găng tay", "emoji": "🧤" } ],
       "example": "Cô ấy đeo kính.", "exampleEn": "She wears glasses." },
     { "verb": "quàng", "color": "#ef4444", "en": "to put on (scarf)",                 "tip": "Vòng quanh cổ.",
       "items": [ { "name": "khăn", "emoji": "🧣" } ],
@@ -81,7 +84,9 @@ window.APP_DATA = {
         { "item": "đồng hồ",  "emoji": "⌚", "answer": "đeo" },
         { "item": "tất",      "emoji": "🧦", "answer": "đi" },
         { "item": "váy",      "emoji": "👗", "answer": "mặc" },
-        { "item": "nón",      "emoji": "👒", "answer": "đội" }
+        { "item": "nón",      "emoji": "👒", "answer": "đội" },
+        { "item": "vòng cổ",  "emoji": "💎", "answer": "đeo" },
+        { "item": "vòng tay", "emoji": "📿", "answer": "đeo" }
       ]
     },
     "picture": {
@@ -96,6 +101,368 @@ window.APP_DATA = {
         { "emoji": "👔", "item": "cà vạt",        "answer": "thắt" },
         { "emoji": "👟", "item": "giày",          "answer": "đi" },
         { "emoji": "👓", "item": "kính",          "answer": "đeo" }
+      ]
+    },
+    "free": {
+      "title": "Bài 8 · Trả lời câu hỏi",
+      "level": "Tự luận",
+      "instruction": "Viết 2–4 câu trả lời. Bấm Kiểm tra: app xem bạn dùng động từ đi với từng món đồ có đúng không, và gợi ý thêm. · Write 2–4 sentences. Press Check to see if each verb fits its item.",
+      "lexicon": [
+        {
+          "item": "áo khoác",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "áo choàng"
+          ]
+        },
+        {
+          "item": "áo len",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "áo cộc",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "áo ngắn tay"
+          ]
+        },
+        {
+          "item": "áo phông",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "áo thun"
+          ]
+        },
+        {
+          "item": "áo sơ mi",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "áo mưa",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "áo dài",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "áo ấm",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "áo",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "quần dài",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "quần đùi",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "quần short",
+            "quần sooc"
+          ]
+        },
+        {
+          "item": "quần bò",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "quần jean",
+            "quần jeans"
+          ]
+        },
+        {
+          "item": "quần",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "váy",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "đầm"
+          ]
+        },
+        {
+          "item": "com-lê",
+          "verbs": [
+            "mặc"
+          ],
+          "alias": [
+            "com lê",
+            "vest"
+          ]
+        },
+        {
+          "item": "đồ bơi",
+          "verbs": [
+            "mặc"
+          ]
+        },
+        {
+          "item": "mũ len",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "mũ lưỡi trai",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "mũ bảo hiểm",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "mũ rộng vành",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "mũ",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "nón lá",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "nón",
+          "verbs": [
+            "đội"
+          ]
+        },
+        {
+          "item": "giày",
+          "verbs": [
+            "đi"
+          ],
+          "alias": [
+            "giầy",
+            "giày cao gót",
+            "giày thể thao"
+          ]
+        },
+        {
+          "item": "dép",
+          "verbs": [
+            "đi"
+          ]
+        },
+        {
+          "item": "ủng",
+          "verbs": [
+            "đi"
+          ]
+        },
+        {
+          "item": "tất",
+          "verbs": [
+            "đi"
+          ],
+          "alias": [
+            "vớ"
+          ]
+        },
+        {
+          "item": "găng tay",
+          "verbs": [
+            "đi",
+            "đeo"
+          ],
+          "alias": [
+            "bao tay"
+          ]
+        },
+        {
+          "item": "đồng hồ",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "kính râm",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "kính",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "nhẫn",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "vòng cổ",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "vòng tay",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "khẩu trang",
+          "verbs": [
+            "đeo"
+          ]
+        },
+        {
+          "item": "bông tai",
+          "verbs": [
+            "đeo"
+          ],
+          "alias": [
+            "khuyên tai"
+          ]
+        },
+        {
+          "item": "khăn",
+          "verbs": [
+            "quàng"
+          ],
+          "alias": [
+            "khăn quàng",
+            "khăn quàng cổ",
+            "khăn len"
+          ]
+        },
+        {
+          "item": "cà vạt",
+          "verbs": [
+            "thắt"
+          ]
+        },
+        {
+          "item": "thắt lưng",
+          "verbs": [
+            "thắt",
+            "đeo"
+          ],
+          "alias": [
+            "dây lưng"
+          ]
+        }
+      ],
+      "prompts": [
+        {
+          "q": "Khi trời rất lạnh (-10°C), bạn mặc những gì?",
+          "qEn": "When it is very cold (-10°C), what do you wear?",
+          "recommend": [
+            "áo khoác|áo len|áo ấm",
+            "quần dài|quần bò",
+            "khăn",
+            "mũ len|mũ",
+            "găng tay",
+            "tất",
+            "giày|ủng"
+          ],
+          "avoid": [
+            "áo cộc",
+            "quần đùi",
+            "dép",
+            "đồ bơi"
+          ],
+          "sample": "Khi trời rất lạnh, tôi mặc áo len và một chiếc áo khoác dày. Tôi mặc quần dài, quàng khăn và đội mũ len. Tôi đi găng tay, đi tất và đi giày."
+        },
+        {
+          "q": "Khi trời rất nóng (38°C), bạn mặc những gì?",
+          "qEn": "When it is very hot (38°C), what do you wear?",
+          "recommend": [
+            "áo cộc|áo phông|áo sơ mi|váy",
+            "quần đùi|váy|quần",
+            "nón|mũ",
+            "dép|giày",
+            "kính râm"
+          ],
+          "avoid": [
+            "áo khoác",
+            "áo len",
+            "áo ấm",
+            "khăn",
+            "mũ len",
+            "găng tay",
+            "ủng"
+          ],
+          "sample": "Khi trời rất nóng, tôi mặc áo phông và quần đùi. Tôi đội nón, đeo kính râm và đi dép. Tôi không mặc áo khoác."
+        },
+        {
+          "q": "Bạn đi dự đám cưới của bạn thân. Bạn mặc và đeo những gì?",
+          "qEn": "You are going to your best friend's wedding. What do you wear?",
+          "recommend": [
+            "áo sơ mi|váy|áo dài|com-lê",
+            "giày",
+            "đồng hồ|vòng cổ|vòng tay|nhẫn|bông tai"
+          ],
+          "avoid": [
+            "quần đùi",
+            "dép",
+            "đồ bơi",
+            "áo mưa"
+          ],
+          "sample": "Tôi mặc một chiếc váy đỏ và đi giày cao gót. Tôi đeo vòng cổ, đeo vòng tay và đeo nhẫn. Nếu là con trai, tôi mặc com-lê, thắt cà vạt và đeo đồng hồ."
+        },
+        {
+          "q": "Trời mưa to, bạn phải đi học bằng xe máy. Bạn mặc, đội, đi những gì?",
+          "qEn": "It is raining hard and you ride a motorbike to school. What do you wear?",
+          "recommend": [
+            "áo mưa",
+            "mũ bảo hiểm|mũ",
+            "ủng|dép|giày"
+          ],
+          "avoid": [
+            "kính râm",
+            "đồ bơi"
+          ],
+          "sample": "Tôi mặc áo mưa, đội mũ bảo hiểm và đi ủng. Tôi cũng đeo khẩu trang."
+        }
       ]
     },
     "readings": [
