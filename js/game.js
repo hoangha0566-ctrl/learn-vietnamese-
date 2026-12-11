@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   const { D, $, $$, esc, store, Speech, Sfx, verbColor } = window.App;
+  window.App.charSVG = charSVG; // dùng lại cho phần Hoạt hình
   const G = D.game;
   const root = $('#gameRoot');
 
@@ -77,6 +78,12 @@
       <path class="skin" d="M134 134 Q150 152 166 134 Z"/>
       <path d="M132 134 Q150 154 168 134" fill="none" stroke="#e08e00" stroke-width="5"/>
       <path d="M150 196 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2 Z" fill="#fff" opacity=".75"/>
+    </g>
+    <g class="wear" data-item="caVat">
+      <path d="M131 131 L150 141 L141 153 Z M169 131 L150 141 L159 153 Z" fill="#f8f9fa" stroke="#ced4da" stroke-width="1.5"/>
+      <path d="M143 137 H157 L154 149 H146 Z" fill="#b02a5b"/>
+      <path d="M146 149 L154 149 L160 222 L150 234 L140 222 Z" fill="#d6336c"/>
+      <path d="M147 170 L156 178 M145 192 L157 202" stroke="#ff8fb3" stroke-width="3" stroke-linecap="round"/>
     </g>
     <g class="wear" data-item="aoKhoac">
       <rect x="73" y="140" width="38" height="130" rx="17" fill="#2563eb"/>

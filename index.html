@@ -24,6 +24,7 @@
   <nav class="tabs" id="tabs" aria-label="Các phần">
     <button type="button" data-sec="flash"><span aria-hidden="true">🃏</span><em>Flashcard</em></button>
     <button type="button" data-sec="verbs"><span aria-hidden="true">📖</span><em>Học động từ</em></button>
+    <button type="button" data-sec="anim"><span aria-hidden="true">🎬</span><em>Hoạt hình</em></button>
     <button type="button" data-sec="ex"><span aria-hidden="true">✏️</span><em>Bài tập</em></button>
     <button type="button" data-sec="game"><span aria-hidden="true">🎮</span><em>Game</em></button>
   </nav>
@@ -86,13 +87,23 @@
       </div>
       <div class="note" id="verbNote"></div>
       <div class="verb-grid" id="verbGrid"></div>
+      <div class="next-cta"><button class="btn primary" type="button" data-go="anim">Tiếp: Xem hoạt hình →</button></div>
+    </section>
+
+    <!-- PHẦN 3: HOẠT HÌNH -->
+    <section id="sec-anim" class="sec" hidden>
+      <div class="sec-head">
+        <h2>Phần 3 · Xem hoạt hình</h2>
+        <p>Xem Nam mặc và cởi đồ, đọc phụ đề và nghe đọc — <i>watch Nam put on and take off clothes, with subtitles</i>.</p>
+      </div>
+      <div id="animRoot"></div>
       <div class="next-cta"><button class="btn primary" type="button" data-go="ex">Tiếp: Làm bài tập →</button></div>
     </section>
 
-    <!-- PHẦN 3: BÀI TẬP -->
+    <!-- PHẦN 4: BÀI TẬP -->
     <section id="sec-ex" class="sec" hidden>
       <div class="sec-head">
-        <h2>Phần 3 · Bài tập</h2>
+        <h2>Phần 4 · Bài tập</h2>
         <p>Chọn đáp án, bấm <b>Kiểm tra</b> để xem điểm, bấm <b>Làm lại</b> để làm lại.</p>
       </div>
       <div class="ex-jump" id="exJump"></div>
@@ -100,10 +111,10 @@
       <div class="next-cta"><button class="btn primary" type="button" data-go="game">Tiếp: Chơi game →</button></div>
     </section>
 
-    <!-- PHẦN 4: GAME -->
+    <!-- PHẦN 5: GAME -->
     <section id="sec-game" class="sec" hidden>
       <div class="sec-head">
-        <h2>Phần 4 · Game: Mặc đồ cho Nam</h2>
+        <h2>Phần 5 · Game: Mặc đồ cho Nam</h2>
         <p>Chọn món đồ, đưa vào nhân vật, rồi chọn đúng động từ.</p>
       </div>
       <div id="gameRoot"></div>
@@ -115,5 +126,6 @@
   <script src="data/data.js"></script>
   <script src="js/app.js"></script>
   <script src="js/game.js"></script>
+  <script src="js/anim.js"></script>
 </body>
 </html>

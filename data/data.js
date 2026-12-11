@@ -1060,6 +1060,60 @@ window.APP_DATA = {
     }
   },
 
+  "animation": {
+    "parts": [
+      {
+        "title": "Buổi sáng mùa đông", "titleEn": "A winter morning",
+        "scene": "A", "mode": "warmth", "temp": "5°C",
+        "startWorn": [],
+        "steps": [
+          { "do": "none", "vi": "Sáng nay trời rất lạnh, chỉ có 5 độ. Nam run cầm cập.", "en": "It is very cold this morning, only 5°C. Nam is shivering." },
+          { "do": "wear", "item": "quanDai", "vi": "Đầu tiên, Nam [[mặc]] quần dài.", "en": "First, Nam puts on long pants." },
+          { "do": "wear", "item": "aoKhoac", "vi": "Sau đó, Nam [[mặc]] áo khoác.", "en": "Then he puts on a coat." },
+          { "do": "wear", "item": "tat", "vi": "Nam [[đi]] tất cho ấm chân.", "en": "He puts on socks to keep his feet warm." },
+          { "do": "wear", "item": "giay", "vi": "Rồi Nam [[đi]] giày.", "en": "Then he puts on his shoes." },
+          { "do": "wear", "item": "khan", "vi": "Nam [[quàng]] khăn quanh cổ.", "en": "He wraps a scarf around his neck." },
+          { "do": "wear", "item": "mu", "vi": "Nam [[đội]] mũ len.", "en": "He puts on a woolly hat." },
+          { "do": "wear", "item": "gangTay", "verb": "đi", "vi": "Tay lạnh quá, Nam [[đi]] găng tay.", "en": "His hands are cold, so he puts on gloves.", "note": "Cũng có thể nói: [[đeo]] găng tay. · You can also say “đeo găng tay”." },
+          { "do": "wear", "item": "dongHo", "vi": "Nam [[đeo]] đồng hồ để xem giờ.", "en": "He puts on a watch to check the time." },
+          { "do": "wear", "item": "kinh", "vi": "Cuối cùng, Nam [[đeo]] kính.", "en": "Finally, he puts on his glasses." },
+          { "do": "none", "vi": "Ấm quá! Nam sẵn sàng đi học rồi.", "en": "So warm! Nam is ready to go to school." }
+        ]
+      },
+      {
+        "title": "Buổi trưa nắng nóng", "titleEn": "A hot afternoon",
+        "scene": "B", "mode": "cool", "temp": "35°C",
+        "startWorn": ["aoKhoac", "quanDai", "khan", "mu", "gangTay", "tat", "giay", "dongHo", "kinh"],
+        "steps": [
+          { "do": "none", "vi": "Buổi trưa, trời nắng to, 35 độ. Nam nóng quá!", "en": "At noon the sun is strong, 35°C. Nam is so hot!" },
+          { "do": "remove", "item": "gangTay", "vi": "Nam [[cởi]] găng tay ra.", "en": "Nam takes off his gloves." },
+          { "do": "remove", "item": "mu", "vi": "Nam [[cởi]] mũ len ra.", "en": "He takes off his woolly hat." },
+          { "do": "remove", "item": "khan", "vi": "Nam [[cởi]] khăn ra.", "en": "He takes off his scarf." },
+          { "do": "remove", "item": "aoKhoac", "vi": "Nam [[cởi]] áo khoác ra.", "en": "He takes off his coat." },
+          { "do": "remove", "item": "giay", "vi": "Nam [[cởi]] giày ra.", "en": "He takes off his shoes." },
+          { "do": "remove", "item": "tat", "vi": "Nam [[cởi]] tất ra.", "en": "He takes off his socks." },
+          { "do": "remove", "item": "quanDai", "vi": "Nam [[cởi]] quần dài ra.", "en": "He takes off his long pants." },
+          { "do": "wear", "item": "quanDui", "vi": "Bây giờ, Nam [[mặc]] quần đùi.", "en": "Now Nam puts on shorts." },
+          { "do": "wear", "item": "aoCoc", "vi": "Nam [[mặc]] áo cộc.", "en": "He puts on a T-shirt." },
+          { "do": "none", "vi": "Nam vẫn [[đeo]] kính và đồng hồ, vì chúng không làm nóng.", "en": "Nam still wears his glasses and watch, because they don't make him hot." },
+          { "do": "none", "vi": "Mát quá! Nam đi chơi thôi.", "en": "So cool! Time to go out and play." }
+        ]
+      },
+      {
+        "title": "Buổi chiều đi họp", "titleEn": "An afternoon meeting",
+        "scene": "B", "mode": "fixed", "temp": "28°C",
+        "startWorn": ["quanDai", "aoCoc", "tat", "giay", "dongHo", "kinh"],
+        "steps": [
+          { "do": "none", "vi": "Buổi chiều, Nam đi họp. Nam [[mặc]] quần dài và [[đi]] giày.", "en": "In the afternoon, Nam goes to a meeting. He wears long pants and shoes." },
+          { "do": "wear", "item": "caVat", "vi": "Trước khi họp, Nam [[thắt]] cà vạt.", "en": "Before the meeting, he puts on (ties) a necktie." },
+          { "do": "none", "vi": "Trông Nam rất lịch sự!", "en": "Nam looks very smart!" },
+          { "do": "remove", "item": "caVat", "vi": "Họp xong, Nam [[cởi]] cà vạt ra.", "en": "After the meeting, he takes off his tie." },
+          { "do": "remove", "item": "giay", "vi": "Về đến nhà, Nam [[cởi]] giày ra.", "en": "When he gets home, he takes off his shoes." },
+          { "do": "none", "vi": "Hết một ngày rồi. Nam nghỉ ngơi thôi!", "en": "The day is over. Time for Nam to rest!" }
+        ]
+      }
+    ]
+  },
   "game": {
     "verbs": ["mặc", "đội", "đi", "đeo", "quàng", "thắt", "cởi"],
     "items": {
@@ -1073,7 +1127,8 @@ window.APP_DATA = {
       "dongHo":  { "name": "đồng hồ",  "en": "watch",       "emoji": "⌚", "verb": "đeo" },
       "kinh":    { "name": "kính",     "en": "glasses",     "emoji": "👓", "verb": "đeo" },
       "quanDui": { "name": "quần đùi", "en": "shorts",      "emoji": "🩳", "verb": "mặc" },
-      "aoCoc":   { "name": "áo cộc",   "en": "T-shirt",     "emoji": "👕", "verb": "mặc" }
+      "aoCoc":   { "name": "áo cộc",   "en": "T-shirt",     "emoji": "👕", "verb": "mặc" },
+      "caVat":   { "name": "cà vạt",   "en": "necktie",     "emoji": "👔", "verb": "thắt" }
     },
     "scenes": {
       "A": {

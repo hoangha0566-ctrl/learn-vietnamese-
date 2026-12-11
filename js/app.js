@@ -29,16 +29,20 @@
       pick();
       speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', pick);
     },
-    say(text) {
-      if (!Sfx.on || !('speechSynthesis' in window)) return;
+    // onEnd (tuỳ chọn): gọi khi đọc xong. Trả về true nếu thật sự có đọc.
+    say(text, onEnd, rate = 0.9) {
+      if (!Sfx.on || !('speechSynthesis' in window)) return false;
       try {
         speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'vi-VN'; u.rate = 0.9;
+        u.lang = 'vi-VN'; u.rate = rate;
         if (this.voice) u.voice = this.voice;
+        if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
         speechSynthesis.speak(u);
-      } catch (e) { /* bỏ qua */ }
-    }
+        return true;
+      } catch (e) { return false; }
+    },
+    stop() { try { 'speechSynthesis' in window && speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } }
   };
 
   /* ---------- Hiệu ứng âm thanh (WebAudio, không cần file) ---------- */
@@ -84,7 +88,7 @@
   });
 
   /* ---------- Điều hướng ---------- */
-  const SECS = ['flash', 'verbs', 'ex', 'game'];
+  const SECS = ['flash', 'verbs', 'anim', 'ex', 'game'];
   function paintVisited() {
     const v = store.get('visited', []);
     $$('#tabs button').forEach((b) => b.classList.toggle('visited', v.includes(b.dataset.sec)));
